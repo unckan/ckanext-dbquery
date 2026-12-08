@@ -1,9 +1,13 @@
 import pytest
+from ckan import model
 from ckan.tests import factories
 
 
 @pytest.fixture
 def clean_db(reset_db, migrate_db_for):
+    url = model.meta.engine.url
+    if url.host == 'postgresql_uni' and url.database != 'ckan_dbquery_test':
+        pytest.fail('Use ckan_dbquery_test for dbquery tests on postgresql_uni.', pytrace=False)
     reset_db()
     migrate_db_for('dbquery')
 

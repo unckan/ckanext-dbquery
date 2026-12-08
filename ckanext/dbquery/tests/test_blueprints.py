@@ -61,3 +61,6 @@ class TestDBQueryBlueprints:
         # Check for query rows
         rows = soup.find_all('tr')
         assert len(rows) > 2  # Header + at least two query rows
+
+        # The user filter lists the users that executed queries
+        assert soup.find('option', value=sysadmin['id']) is not None
