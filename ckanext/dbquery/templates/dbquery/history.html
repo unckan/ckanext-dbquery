@@ -12,7 +12,7 @@
   <h1>{{ _('Query Execution History') }}</h1>
   
   <div class="mb-3">
-    <a href="{{ h.url_for('dbquery.index') }}" class="btn btn-default">
+    <a href="{{ h.url_for('dbquery.index') }}" class="btn btn-secondary">
       <i class="fa fa-arrow-left"></i> {{ _('Back to Query Tool') }}
     </a>
   </div>
@@ -54,7 +54,7 @@
     <label for="user_filter">{{ _('Filter by User') }}</label>
     <select id="user_filter" name="user" class="form-control">
       <option value="">{{ _('All Users') }}</option>
-      {% for user in user_filter %}
+      {% for user in users %}
         <option value="{{ user.id }}" {% if user_filter == user.id %}selected{% endif %}>{{ user.name }}</option>
       {% endfor %}
     </select>
@@ -68,6 +68,6 @@
     >
   </div>
   <button type="submit" class="btn btn-primary">{{ _('Apply Filter') }}</button>
-  <a href="{{ h.url_for('dbquery.history') }}" class="btn btn-default">{{ _('Clear') }}</a>
+  <a href="{{ h.url_for('dbquery.history') }}" class="btn btn-secondary">{{ _('Clear') }}</a>
 </form>
 {% endblock %}

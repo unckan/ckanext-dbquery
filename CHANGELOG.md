@@ -4,6 +4,8 @@
 
 - Support CKAN 2.12 / SQLAlchemy 2 with explicit query connections and transactions.
 - Test commit, RETURNING results and rollback behavior.
+- Use Bootstrap `btn-secondary` (CKAN 2.12 removed `btn-default`) and fix the admin nav icon.
+- Fix the user filter of the query history page, which listed no users.
 
 # 0.2.4 2026-11-09
 
